@@ -1,69 +1,137 @@
+// import Image from "next/image"
+
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import Explore from "@/components/Explore";
+import Articles from "@/components/Articles";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="">
+      <Navbar />
+
+      {/* Trending Topics Bar */}
+      <div className="flex items-center gap-6 p-2 list-none text-sm font-nav max-w-7xl mx-auto  border-b border-(--cream-border-line) pb-6 mt-4 shadow-md">
+        <h2 className="text-(--orange-dark) uppercase  text-[12px] font-semibold tracking-widest ">
+          Trending
+        </h2>
+        <li>Screen time</li>
+        <li>Exam Stress</li>
+        <li>Better Sleep</li>
+        <li>Picky Eating</li>
+        <li>Big Emotions</li>
+        <li>Talking to teens</li>
+        <li>Reading at Home</li>
+      </div>
+
+      {/* featured Section */}
+      <section className="max-w-7xl mx-auto py-12 flex justify-between items-start gap-6">
+        <div>
+          <Image
+            src="/images/img2.png"
+            alt="Featured Image 1"
+            height={400}
+            width={800}
+            className="object-cover rounded-lg shadow-lg h-full w-full  lg:h-[400px] lg:w-[800px]"
+          />
+
+          <p className="uppercase text-sm text-(--orange-dark) font-semibold tracking-widest mt-4">
+            Parenting & Relationships
           </p>
+          <h1 className="text-4xl font-logo font-semibold mt-2">
+            How to listen so your child keeps talking
+          </h1>
+          <p className="text-[15px] mt-4 max-w-3xl text-[#545D59] tracking-normal leading-[23px]">
+            The way we respond to small stories can shape whether children bring
+            us the big ones. A closer look at listening with patience and
+            curiosity.
+          </p>
+          <button className="text-(--teal-dark) font-nav text-[11px] uppercase  font-semibold cursor-pointer  hover:underline">
+            Read more →
+          </button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+
+        {/*Right Content*/}
+        <div className="flex flex-1 flex-col justify-between gap-10">
+          <div className="flex flex-1 items-center gap-4  border-b border-(--cream-border-line) pb-6">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src="/images/img10.png"
+              alt="secondary_stories_img1"
+              height={150}
+              width={150}
+              className="object-cover shrink-0 h-[150px] w-[150px]  lg:h-[150px] lg:w-[150px] rounded-lg"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <div className=" flex-1 flex-col gap-2">
+              <p className="flex flex-col uppercase text-[11px] text-(--orange-dark) font-semibold tracking-widest">
+                Mental WellBeing
+              </p>
+              <h1 className="flex-nav text-[14px] font-semibold">
+                Helping a child through a big feeling
+              </h1>
+              <p className="text-[12px]  max-w-3xl text-[#545D59] tracking-normal leading-[23px]">
+                Ways to stay alongside your child without taking over.
+              </p>
+              <p className="font-nav text-[11px]">29 Nov 2026 · 6 min read</p>
+              <button className="text-(--teal-dark) font-nav text-[11px] uppercase  font-semibold cursor-pointer  hover:underline">
+                Read more →
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-1 items-center gap-4  border-b border-(--cream-border-line) pb-6">
+            <Image
+              src="/images/img8.png"
+              alt="secondary_stories_img2"
+              height={180}
+              width={180}
+              className="object-cover shrink-0 h-[150px] w-[150px]  lg:h-[150px] lg:w-[150px] rounded-lg"
+            />
+            <div className="flex-1 flex-col gap-2">
+              <p className="flex flex-col uppercase text-[11px] text-(--orange-dark) font-semibold tracking-widest">
+                Education
+              </p>
+              <h1 className="flex-nav text-[14px] font-semibold">
+                Homework help that builds independence
+              </h1>
+              <p className="text-[12px]  max-w-3xl text-[#545D59] tracking-normal leading-[23px]">
+                Staying close as your child becomes a teenager
+              </p>
+              <p className="font-nav text-[11px]">28 Nov 2026 · 4 min read</p>
+              <button className="text-(--teal-dark) font-nav text-[11px] font-semibold uppercase  cursor-pointer hover:underline">
+                Read more →
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-1 items-center gap-4 ">
+            <Image
+              src="/images/img6.png"
+              alt="secondary_stories_img3"
+              height={180}
+              width={180}
+              className="object-cover shrink-0 h-[150px] w-[150px]  lg:h-[150px] lg:w-[150px] rounded-lg"
+            />
+            <div className=" flex-1 flex-col gap-2">
+              <p className="flex flex-col gap-4 uppercase text-[11px] text-(--orange-dark) font-semibold tracking-widest">
+                Teen Parenting
+              </p>
+              <h1 className="flex-nav text-[14px] font-semibold">
+                Staying close as your child becomes a teenager
+              </h1>
+              <p className="text-[12px]  max-w-3xl text-[#545D59] tracking-normal leading-[23px]">
+                Why listening first can matter more than advising.
+              </p>
+              <p className="font-nav text-[11px]">27 Nov 2026 · 7 min read</p>
+              <button className="text-(--teal-dark) font-nav text-[11px] font-semibold uppercase cursor-pointer  hover:underline">
+                Read more →
+              </button>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+      <Explore />
+      <Articles />
+      <Footer />
+    </main>
   );
 }

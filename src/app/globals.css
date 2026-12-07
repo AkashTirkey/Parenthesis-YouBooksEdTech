@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FCF9F3;
+  --navbar:#FFFFFF;
+  --cream-border-line:#E2D6C1;
+  --teal-dark:#13483E;
+  --teal:#0C322B;
+  --charcoal:#1B1D1C;
+  --teal-light:#DDE6DF;
+  --orange-dark:#B5461C;
+  --charcoal-dark:#1B1D1C;
+  --grey:#545D59;
+  --b-cream:#FCF9F3;
+  --cream-line:#E2D6C1;
+
+  /* Fonts */
+  /* --font-logo:'Newsreader', serif; */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+} */
+
+
+@theme {
+  --font-logo: 'Newsreader', serif;
+  --font-nav:'Figtree', sans-serif;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* color: var(--foreground); */
+  /* font-family: var(--font-nav); */
+}
+
+html {
+  scroll-behavior: smooth;
 }
