@@ -76,7 +76,7 @@ const Articles = () => {
               alt="Advertisement will come here"
               height={150}
               width={150}
-              className="object-cover shrink-0 h-[150px] w-[150px]  lg:h-[150px] lg:w-[150px] rounded-lg"
+              className="object-cover shrink-0 h-[150px] w-[150px]  lg:h-[150px] lg:w-[150px] rounded-lg border border-dashed border-(--grey)"
             />
 
             <div className=" flex-1 flex-col gap-2">
@@ -179,7 +179,7 @@ const Articles = () => {
             alt="Advertisement"
             width={300}
             height={250}
-            className="h-250px w-300px border border-(--charcoal)"
+            className="h-250px w-300px border border-dashed border-(--charcoal)"
           />
         </div>
         {/* Trending articles */}
@@ -190,7 +190,7 @@ const Articles = () => {
           <div className="flex items-start gap-4 border-b border-(--cream-line) pb-6">
             {/* Rank */}
             <div className="shrink-0">
-              <h1 className="font-logo font-semibold text-(--orange-dark) text-2xl">
+              <h1 className="font-logo font-semibold text-(--orange-dark) text-4xl">
                 1
               </h1>
             </div>
@@ -209,7 +209,7 @@ const Articles = () => {
           <div className="flex items-start gap-4 border-b border-(--cream-line) pb-6">
             {/* Rank */}
             <div className="shrink-0">
-              <h1 className="font-logo font-semibold text-(--orange-dark) text-2xl">
+              <h1 className="font-logo font-semibold text-(--orange-dark) text-4xl">
                 2
               </h1>
             </div>
@@ -228,7 +228,7 @@ const Articles = () => {
           <div className="flex items-start gap-4 border-b border-(--cream-line) pb-6">
             {/* Rank */}
             <div className="shrink-0">
-              <h1 className="font-logo font-semibold text-(--orange-dark) text-2xl">
+              <h1 className="font-logo font-semibold text-(--orange-dark) text-4xl">
                 3
               </h1>
             </div>
@@ -247,7 +247,7 @@ const Articles = () => {
           <div className="flex items-start gap-4 border-b border-(--cream-line) pb-6">
             {/* Rank */}
             <div className="shrink-0">
-              <h1 className="font-logo font-semibold text-(--orange-dark) text-2xl">
+              <h1 className="font-logo font-semibold text-(--orange-dark) text-4xl">
                 4
               </h1>
             </div>
@@ -266,7 +266,7 @@ const Articles = () => {
           <div className="flex items-start gap-4 border-b border-(--cream-line) pb-6">
             {/* Rank */}
             <div className="shrink-0">
-              <h1 className="font-logo font-semibold text-(--orange-dark) text-2xl">
+              <h1 className="font-logo font-semibold text-(--orange-dark) text-4xl">
                 5
               </h1>
             </div>
