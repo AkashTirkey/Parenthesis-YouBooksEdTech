@@ -1,5 +1,6 @@
 // import Image from "next/image"
-
+"use client";
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Explore from "@/components/Explore";
@@ -7,14 +8,20 @@ import Articles from "@/components/Articles";
 import About from "@/components/About";
 import Image from "next/image";
 import Opportunities from "@/components/Opportunities";
+// import CookieConsent from "@/components/popups/CookieConsent";
 
 export default function Home() {
+  const [showpopup, setShowPopup] = useState(true);
+
+  const handleCookie = () => {
+    setShowPopup(false);
+  };
+
   return (
     <main className="">
       <Navbar />
-
       {/* Trending Topics Bar */}
-      <div className="flex items-center gap-6 p-2 list-none text-sm font-nav max-w-7xl mx-auto  border-b border-(--cream-border-line) pb-6 mt-4 shadow-md">
+      <div className="flex  items-center gap-6 p-2 list-none text-sm font-nav max-w-7xl mx-auto  border-b border-(--cream-border-line) pb-6 mt-4 shadow-md">
         <h2 className="text-(--orange-dark) uppercase  text-[12px] font-semibold tracking-widest ">
           Trending
         </h2>
@@ -26,7 +33,6 @@ export default function Home() {
         <li>Talking to teens</li>
         <li>Reading at Home</li>
       </div>
-
       {/* featured Section */}
       <section className="max-w-7xl mx-auto py-12 flex justify-between items-start gap-6">
         <div>
@@ -135,7 +141,6 @@ export default function Home() {
       </section>
       <Explore />
       <Articles />
-
       {/* Section- Understanding ypur child */}
       <section className="max-w-7xl mx-auto py-6 border-b-2 border-t-2 border-(--teal-dark)">
         <div className="flex items-start justify-between ">
@@ -256,7 +261,6 @@ export default function Home() {
         </div>
       </section>
       <Opportunities />
-
       {/* parenting in digital Age section */}
       <section className="max-w-7xl mx-auto py-6 flex  gap-6">
         <div className="max-w-[840px] flex flex-col flex-grow border-t-2 border-(--teal-dark) pt-4">
@@ -556,9 +560,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Sense of Education */}
-
       <section className="max-w-7xl mx-auto py-6 border-b-2 border-(--teal-dark)">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-4">
           {/* Left Column */}
@@ -679,7 +681,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Learning and Education */}
       <section className="max-w-7xl mx-auto py-6">
         <div className="flex items-start justify-between ">
@@ -840,6 +841,49 @@ export default function Home() {
       </section>
       <About />
       <Footer />
+      {/* Cookie popup */}
+
+      {showpopup && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
+          <div className="  bg-(--b-cream) rounded-xl  border border-(--b-cream) flex gap-4 flex-col px-6 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+            <div className="rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
+              <div className="relative">
+                <Image
+                  src="/icon/cookie.png"
+                  alt="Cookie"
+                  height={30}
+                  width={30}
+                  className="relative"
+                />
+                <span className="h-[4px] w-[4px] rounded-[50%] bg-(--orange-dark) absolute top-[20%] left-[30%]"></span>
+                <span className="h-[4px] w-[4px] rounded-[50%] bg-(--orange-dark) absolute  top-[52%] left-[25%]"></span>
+                <span className="h-[4px] w-[4px] rounded-[50%] bg-(--orange-dark) absolute bottom-[25%] right-[28%]"></span>
+              </div>
+            </div>
+            <h1 className="font-medium text-(--charcoal) font-logo text-xl">
+              We use cookies
+            </h1>
+
+            <p className=" text-(--grey) font-nav text-sm ">
+              We use cookies to ensure that we give you the best experience on
+              our website.
+            </p>
+
+            <button
+              className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg hover:bg-(--teal-light)  hover:text-black"
+              onClick={handleCookie}
+            >
+              Accept All cookies
+            </button>
+            <button
+              className="py-2 px-4 w-full text-[--charcoal] text-sm bg-white  border border-(--cream-border-line) rounded-3xl cursor-pointer shadow-lg hover:bg-(--light-grey)"
+              onClick={handleCookie}
+            >
+              Reject
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

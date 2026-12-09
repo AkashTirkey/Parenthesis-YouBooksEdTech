@@ -3,23 +3,30 @@ import Image from "next/image";
 import Logo from "./common/Logo";
 
 const Navbar = () => {
+  const navLinks = [
+    "Home",
+    "Discover Opportunities",
+    "Learning Resources",
+    "Education Explained",
+    "Guides for Parents",
+    "About",
+  ];
   return (
-    <div className="bg-white shadow-md  border-b border-(--cream-border-line) sticky top-0 z-50 bg-white/80 backdrop-blur-md">
+    <header className=" w-full bg-white shadow-md  border-b border-(--cream-border-line) sticky top-0 z-50 bg-white/80 backdrop-blur-md">
       <nav className="flex items-center justify-between py-2 max-w-7xl mx-auto ">
         <div className="flex items-center">
           <Logo />
-          <h1 className="text-lg font-logo text-(--teal-dark) font-[600]">
+          <h1 className="text-lg font-logo text-(--teal-dark) font-semibold">
             Parenthesis
           </h1>
         </div>
-
+        {/* navigation links */}
         <div className="flex gap-6 list-none cursor-pointer font-nav text-sm ">
-          <li className="hover:underline ">Home</li>
-          <li className="hover:underline">Discover Opportunites</li>
-          <li className="hover:underline">Learning Resources</li>
-          <li className="hover:underline">Education Explained</li>
-          <li className="hover:underline">Guides for Parents</li>
-          <li className="hover:underline">About</li>
+          {navLinks.map((link) => (
+            <li key={link} className="shrink-0 hover:underline">
+              {link}
+            </li>
+          ))}
         </div>
 
         <div className="flex items-center gap-2">
@@ -39,7 +46,7 @@ const Navbar = () => {
           </button>
         </div>
       </nav>
-    </div>
+    </header>
   );
 };
 
