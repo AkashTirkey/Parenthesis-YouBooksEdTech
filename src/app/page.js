@@ -1,6 +1,6 @@
 // import Image from "next/image"
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Explore from "@/components/Explore";
@@ -8,14 +8,118 @@ import Articles from "@/components/Articles";
 import About from "@/components/About";
 import Image from "next/image";
 import Opportunities from "@/components/Opportunities";
-// import CookieConsent from "@/components/popups/CookieConsent";
 
 export default function Home() {
-  const [showpopup, setShowPopup] = useState(true);
-  const [showEmailpopup, setShowEmailPop] = useState(true);
+  const [activePopup, setActivePopup] = useState(null);
 
-  const handleCookie = () => {
-    setShowPopup(false);
+  const [cookieResolved, setCookieResolved] = useState(false);
+  const [emailEligible, setEmailEligible] = useState(false);
+  const [pushEligible, setPushEligible] = useState(false);
+
+  // Check the user first visit and start the popups
+  useEffect(() => {
+    const cookieConsent = localStorage.getItem("parenthesis-cookie-consent");
+
+    const emailAlreadySeen =
+      localStorage.getItem("parenthesis-email-popup-seen") === "true";
+
+    const pushAlreadySeen =
+      localStorage.getItem("parenthesis-push-popup-seen") === "true";
+
+    // Cookie popup: first visit only
+    if (cookieConsent) {
+      setCookieResolved(true);
+    } else {
+      setActivePopup("cookie");
+    }
+
+    // Email popup- after 60 seconds
+    const emailTimer = setTimeout(() => {
+      if (!emailAlreadySeen) {
+        setEmailEligible(true);
+      }
+    }, 60000);
+
+    // Push notification popup: after 180 seconds
+    const pushTimer = setTimeout(() => {
+      if (!pushAlreadySeen) {
+        setPushEligible(true);
+      }
+    }, 180000);
+
+    // Email popup: after 60% scroll
+    const handleScroll = () => {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      if (scrollableHeight > 0) {
+        const scrollPercentage = (window.scrollY / scrollableHeight) * 100;
+
+        if (scrollPercentage >= 60 && !emailAlreadySeen) {
+          setEmailEligible(true);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () => {
+      clearTimeout(emailTimer);
+      clearTimeout(pushTimer);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  // Decide which popup should appear
+  useEffect(() => {
+    if (!cookieResolved || activePopup !== null) return;
+
+    const emailAlreadySeen =
+      localStorage.getItem("parenthesis-email-popup-seen") === "true";
+
+    const pushAlreadySeen =
+      localStorage.getItem("parenthesis-push-popup-seen") === "true";
+
+    // Email gets priority over push notifications
+    if (emailEligible && !emailAlreadySeen) {
+      setActivePopup("email");
+      return;
+    }
+
+    if (pushEligible && !pushAlreadySeen) {
+      setActivePopup("push");
+    }
+  }, [cookieResolved, activePopup, emailEligible, pushEligible]);
+
+  // Cookie actions
+  const handleCookie = (choice) => {
+    localStorage.setItem("parenthesis-cookie-consent", choice);
+    setCookieResolved(true);
+    setActivePopup(null);
+  };
+
+  // Email popup actions
+  const handleEmailClose = () => {
+    localStorage.setItem("parenthesis-email-popup-seen", "true");
+    setActivePopup(null);
+  };
+
+  // Push popup actions
+  const handlePushClose = () => {
+    localStorage.setItem("parenthesis-push-popup-seen", "true");
+    setActivePopup(null);
+  };
+
+  // User accepts push notification permission
+  const handlePushAccept = async () => {
+    if ("Notification" in window) {
+      const permission = await Notification.requestPermission();
+
+      localStorage.setItem("parenthesis-push-permission", permission);
+    }
+
+    handlePushClose();
   };
 
   return (
@@ -843,10 +947,21 @@ export default function Home() {
       <About />
       <Footer />
       {/* Cookie popup */}
-
-      {showpopup && (
+      {activePopup === "cookie" && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
-          <div className="  bg-(--b-cream) rounded-xl  border border-(--b-cream) flex gap-4 flex-col px-6 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+          {/* Popup box */}
+          <div className="relative bg-(--b-cream) rounded-xl border border-(--b-cream) flex gap-4 flex-col px-6 py-6 items-center justify-center md:h-[300px] w-[300px]">
+            {/* Close button */}
+            <button
+              type="button"
+              onClick={handleCookie}
+              className="absolute right-3 top-3 z-50 h-7 w-7 flex items-center justify-center text-lg text-(--charcoal) cursor-pointer"
+              aria-label="Close popup"
+            >
+              ✕
+            </button>
+
+            {/* Cookie icon */}
             <div className="rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
               <div className="relative">
                 <Image
@@ -854,31 +969,32 @@ export default function Home() {
                   alt="Cookie"
                   height={30}
                   width={30}
-                  className="relative"
                 />
-                <span className="h-[4px] w-[4px] rounded-[50%] bg-(--orange-dark) absolute top-[20%] left-[30%]"></span>
-                <span className="h-[4px] w-[4px] rounded-[50%] bg-(--orange-dark) absolute  top-[52%] left-[25%]"></span>
-                <span className="h-[4px] w-[4px] rounded-[50%] bg-(--orange-dark) absolute bottom-[25%] right-[28%]"></span>
+                <span className="h-[4px] w-[4px] rounded-full bg-(--orange-dark) absolute top-[20%] left-[30%]"></span>
+                <span className="h-[4px] w-[4px] rounded-full bg-(--orange-dark) absolute top-[52%] left-[25%]"></span>
+                <span className="h-[4px] w-[4px] rounded-full bg-(--orange-dark) absolute bottom-[25%] right-[28%]"></span>
               </div>
             </div>
+
             <h1 className="font-medium text-(--charcoal) font-logo text-xl">
               We use cookies
             </h1>
 
-            <p className=" text-(--grey) font-nav text-sm  text-center">
+            <p className="text-(--grey) font-nav text-sm text-center">
               We use cookies to ensure that we give you the best experience on
               our website.
             </p>
 
             <button
-              className="py-3 px-6 w-full text-white text-[13px] bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg hover:bg-(--teal-light)  hover:text-black"
-              onClick={handleCookie}
+              className="py-3 px-6 w-full text-white text-[13px] bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg"
+              onClick={() => handleCookie("accepted")}
             >
               Accept All cookies
             </button>
+
             <button
-              className="py-2 px-4 w-full text-[--charcoal] text-[13px] bg-white  border border-(--cream-border-line) rounded-3xl cursor-pointer shadow-lg hover:bg-(--light-grey)"
-              onClick={handleCookie}
+              className="py-2 px-4 w-full text-(--charcoal) text-[13px] bg-white border border-(--cream-border-line) rounded-3xl cursor-pointer shadow-lg"
+              onClick={() => handleCookie("rejected")}
             >
               Reject
             </button>
@@ -887,10 +1003,20 @@ export default function Home() {
       )}
 
       {/* Email popUp */}
-      {/* {showpopup && (
+      {activePopup === "email" && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
-          <div className="  bg-(--b-cream) rounded-xl h-[500px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
-            <div className="rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
+          <div className="  relative bg-(--b-cream) rounded-xl h-[500px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+            <div className="w-full flex justify-end">
+              <button
+                type="button"
+                onClick={handleEmailClose}
+                className="absolute top-3 right-3 z-50 text-xl text-(--charcoal) cursor-pointer"
+                aria-label="Close popup"
+              >
+                ✕
+              </button>
+            </div>
+            <div className=" relative rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
               <div className="relative">
                 <Image
                   src="/icon/Email.png"
@@ -922,20 +1048,27 @@ export default function Home() {
               placeholder={"Your email address"}
             />
 
-            <button
-              className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg"
-              onClick={handleCookie}
-            >
+            <button className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg">
               Subscribe
             </button>
           </div>
         </div>
-      )} */}
+      )}
 
       {/* Push Notifications popup */}
-      {/* {showpopup && (
+      {activePopup === "push" && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
-          <div className="  bg-(--b-cream) rounded-xl h-[400px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+          <div className="  relative bg-(--b-cream) rounded-xl h-[400px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+            <div className="w-full flex justify-end">
+              <button
+                type="button"
+                onClick={handlePushClose}
+                className="absolute top-3 right-4 text-xl text-(--charcoal) cursor-pointer"
+                aria-label="Close popup"
+              >
+                ✕
+              </button>
+            </div>
             <div className="rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
               <div className="relative">
                 <Image
@@ -966,20 +1099,20 @@ export default function Home() {
             </p>
             <button
               className="py-2 px-4 w-full text-[--charcoal] text-sm bg-white  border border-(--cream-border-line) rounded-3xl  shadow-lg cursor-pointer"
-              onClick={handleCookie}
+              onClick={handlePushClose}
             >
               Dismiss
             </button>
 
             <button
-              className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg"
-              onClick={handleCookie}
+              className="py-3 px-6 mb-2 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg"
+              onClick={handlePushAccept}
             >
               Accept
             </button>
           </div>
         </div>
-      )} */}
+      )}
     </main>
   );
 }
