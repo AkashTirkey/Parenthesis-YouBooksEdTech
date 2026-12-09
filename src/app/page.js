@@ -12,6 +12,7 @@ import Opportunities from "@/components/Opportunities";
 
 export default function Home() {
   const [showpopup, setShowPopup] = useState(true);
+  const [showEmailpopup, setShowEmailPop] = useState(true);
 
   const handleCookie = () => {
     setShowPopup(false);
@@ -864,19 +865,19 @@ export default function Home() {
               We use cookies
             </h1>
 
-            <p className=" text-(--grey) font-nav text-sm ">
+            <p className=" text-(--grey) font-nav text-sm  text-center">
               We use cookies to ensure that we give you the best experience on
               our website.
             </p>
 
             <button
-              className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg hover:bg-(--teal-light)  hover:text-black"
+              className="py-3 px-6 w-full text-white text-[13px] bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg hover:bg-(--teal-light)  hover:text-black"
               onClick={handleCookie}
             >
               Accept All cookies
             </button>
             <button
-              className="py-2 px-4 w-full text-[--charcoal] text-sm bg-white  border border-(--cream-border-line) rounded-3xl cursor-pointer shadow-lg hover:bg-(--light-grey)"
+              className="py-2 px-4 w-full text-[--charcoal] text-[13px] bg-white  border border-(--cream-border-line) rounded-3xl cursor-pointer shadow-lg hover:bg-(--light-grey)"
               onClick={handleCookie}
             >
               Reject
@@ -884,6 +885,101 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      {/* Email popUp */}
+      {/* {showpopup && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
+          <div className="  bg-(--b-cream) rounded-xl h-[500px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+            <div className="rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
+              <div className="relative">
+                <Image
+                  src="/icon/Email.png"
+                  alt="Email_Image"
+                  height={30}
+                  width={30}
+                  className="relative"
+                />
+
+                <Image
+                  src="/icon/Email2.png"
+                  alt="EmailBox"
+                  width={30}
+                  height={30}
+                  className="absolute top-[10%] "
+                />
+                <span className="h-[9px] w-[9px] rounded-[50%] bg-(--orange-dark) absolute top-[-18%] left-[80%]"></span>
+              </div>
+            </div>
+            <h1 className="font-medium text-(--charcoal) font-logo text-xl">
+              Subscribe to Parenthesis
+            </h1>
+
+            <p className=" text-(--grey) font-nav text-sm font-md text-center ">
+              We&apos;ll email you new articles. Unsubscribe anytime.
+            </p>
+            <input
+              className="py-2 px-4 w-full text-[--charcoal] text-sm bg-white  border border-(--cream-border-line) rounded-3xl  shadow-lg "
+              placeholder={"Your email address"}
+            />
+
+            <button
+              className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg"
+              onClick={handleCookie}
+            >
+              Subscribe
+            </button>
+          </div>
+        </div>
+      )} */}
+
+      {/* Push Notifications popup */}
+      {/* {showpopup && (
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
+          <div className="  bg-(--b-cream) rounded-xl h-[400px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+            <div className="rounded-[50%] h-[50px] w-[50px] bg-(--teal-dark) flex items-center justify-center shrink-0">
+              <div className="relative">
+                <Image
+                  src="/icon/Bellicon.png"
+                  alt="Email_Image"
+                  height={25}
+                  width={25}
+                  className="relative"
+                />
+
+                <Image
+                  src="/icon/Bell.png"
+                  alt="EmailBox"
+                  width={11}
+                  height={11}
+                  className="absolute top-[100%] left-[25%] "
+                />
+                <span className="h-[9px] w-[9px] rounded-[50%] bg-(--orange-dark) absolute top-[-19%] left-[60%]"></span>
+              </div>
+            </div>
+            <h1 className="font-medium text-(--charcoal) font-logo text-xl">
+              We value Your Privacy
+            </h1>
+
+            <p className=" text-(--grey) font-nav text-sm font-md text-center">
+              We’d like to send you updates and important notifications. Please
+              give us your consent to stay informed.
+            </p>
+            <button
+              className="py-2 px-4 w-full text-[--charcoal] text-sm bg-white  border border-(--cream-border-line) rounded-3xl  shadow-lg cursor-pointer"
+              onClick={handleCookie}
+            >
+              Dismiss
+            </button>
+
+            <button
+              className="py-3 px-6 w-full text-white text-sm bg-(--teal-dark) rounded-3xl cursor-pointer shadow-lg"
+              onClick={handleCookie}
+            >
+              Accept
+            </button>
+          </div>
+        </div>
+      )} */}
     </main>
   );
 }
