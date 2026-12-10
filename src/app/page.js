@@ -126,17 +126,18 @@ export default function Home() {
     <main className="">
       <Navbar />
       {/* Trending Topics Bar */}
-      <div className="flex  items-center gap-6 p-2 list-none text-sm font-nav max-w-7xl mx-auto  border-b border-(--cream-border-line) pb-6 mt-4 shadow-md">
-        <h2 className="text-(--orange-dark) uppercase  text-[12px] font-semibold tracking-widest ">
+      <div className="hidden sm:flex items-center gap-3 md:gap-5 lg:gap-6 p-2 list-none text-xs md:text-sm max-w-7xl mx-auto border-b border-(--cream-border-line) pb-4 md:pb-6 mt-4 shadow-md">
+        <h2 className="text-(--orange-dark) uppercase text-[10px] md:text-[11px] lg:text-[12px] font-semibold tracking-widest shrink-0">
           Trending
         </h2>
-        <li>Screen time</li>
-        <li>Exam Stress</li>
-        <li>Better Sleep</li>
-        <li>Picky Eating</li>
-        <li>Big Emotions</li>
-        <li>Talking to teens</li>
-        <li>Reading at Home</li>
+
+        <li className="font-nav">Screen time</li>
+        <li className="font-nav">Exam Stress</li>
+        <li className="font-nav">Better Sleep</li>
+        <li className="font-nav">Picky Eating</li>
+        <li className="font-nav">Big Emotions</li>
+        <li className="font-nav">Talking to teens</li>
+        <li className="font-nav">Reading at Home</li>
       </div>
       {/* featured Section */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-12 flex flex-col lg:flex-row justify-between items-start gap-6">
@@ -246,118 +247,147 @@ export default function Home() {
       </section>
       <Explore />
       <Articles />
-      {/* Section- Understanding ypur child */}
-      <section className="max-w-7xl mx-auto py-6 border-b-2 border-t-2 border-(--teal-dark)">
-        <div className="flex items-start justify-between ">
-          <h1 className="font-semibold font-logo lg:text-2xl text-[--charcoal] md:text-[18px] sm:text-[16px]">
+
+      {/* Section - Understanding Your Child */}
+      <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-b-2 border-t-2 border-(--teal-dark)">
+        {/* Section heading */}
+        <div className="flex items-start justify-between gap-4">
+          <h2 className="font-semibold font-logo text-lg sm:text-xl lg:text-2xl text-(--charcoal)">
             Understanding Your Child
-          </h1>
-          <button className="text-(--teal-dark) font-nav text-[13px]  font-semibold cursor-pointer  hover:underline">
-            View all →{" "}
+          </h2>
+
+          <button className="shrink-0 text-(--teal-dark) font-nav text-[13px] font-semibold cursor-pointer hover:underline">
+            View all →
           </button>
         </div>
 
-        <div className="flex  items-start gap-8 mt-4">
-          <div className="w-[50%]">
+        {/* Main content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+          {/* Featured story */}
+          <div className="min-w-0">
             <Image
               src="/images/img10.png"
-              alt="Featured Image 1"
+              alt="Featured story about understanding children's behaviour"
               height={400}
               width={800}
-              className="object-cover rounded-lg shadow-lg h-full w-full  lg:h-[350px] lg:w-[600px]"
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover rounded-lg shadow-lg w-full h-[220px] sm:h-[300px] lg:h-[350px]"
             />
-            <p className="uppercase text-sm text-(--orange-dark) font-semibold tracking-widest mt-4">
+
+            <p className="uppercase text-xs sm:text-sm text-(--orange-dark) font-semibold tracking-widest mt-4">
               Behaviour
             </p>
-            <h1 className="text-3xl font-logo font-semibold mt-2">
+
+            <h3 className="text-2xl sm:text-3xl font-logo font-semibold mt-2">
               What a tantrum may be trying to tell you
-            </h1>
-            <p className="text-[15px] mt-2 max-w-3xl text-[#545D59] tracking-normal leading-[23px]">
+            </h3>
+
+            <p className="text-sm sm:text-[15px] mt-2 max-w-3xl text-[#545D59] tracking-normal leading-[23px]">
               Looking beneath behaviour can change how we respond to it.
             </p>
+
             <p className="font-nav text-[11px] mt-2">
               24 Nov 2026 · 6 min read
             </p>
-            <button className="text-(--teal-dark) font-nav text-[11px] uppercase  font-semibold cursor-pointer  hover:underline">
+
+            <button className="text-(--teal-dark) font-nav text-[11px] mt-2 uppercase font-semibold cursor-pointer hover:underline">
               Read more →
             </button>
           </div>
 
-          {/*Right Content*/}
-          <div className="w-[50%] flex flex-1 flex-col items-start gap-4">
-            <div className="flex flex-1 items-center gap-4  pb-6">
+          {/* Right content: Secondary stories */}
+          <div className="min-w-0 flex flex-col gap-5 lg:gap-4">
+            {/* Story 1 */}
+            <div className="flex items-center gap-3 sm:gap-4 pb-5 border-b border-(--cream-border-line)">
               <Image
                 src="/images/img3.png"
-                alt="secondary_stories_img1"
+                alt="After-school conversations"
                 height={150}
                 width={150}
-                className="object-cover shrink-0  lg:h-[100px] lg:w-[150px] rounded-md"
+                sizes="(max-width: 640px) 110px, 150px"
+                className="object-cover shrink-0 w-[110px] h-[90px] sm:w-[130px] sm:h-[100px] lg:w-[150px] lg:h-[100px] rounded-md"
               />
 
-              <div className=" flex-1 flex-col gap-2">
-                <h1 className="flex-nav text-[14px] font-semibold">
+              <div className="min-w-0 flex-1 flex flex-col gap-2">
+                <h3 className="font-nav text-[13px] sm:text-[14px] font-semibold">
                   Questions that open up after-school conversations
-                </h1>
+                </h3>
 
                 <p className="font-nav text-[11px]">29 Nov 2026 · 6 min read</p>
-                <button className="text-(--teal-dark) font-nav text-[11px] uppercase  font-semibold cursor-pointer  hover:underline">
+
+                <button className="self-start text-(--teal-dark) font-nav text-[11px] uppercase font-semibold cursor-pointer hover:underline">
                   Read more →
                 </button>
               </div>
             </div>
-            <div className="flex flex-1 items-center gap-4   pb-6">
+
+            {/* Story 2 */}
+            <div className="flex items-center gap-3 sm:gap-4 pb-5 border-b border-(--cream-border-line)">
               <Image
                 src="/images/img4.png"
-                alt="secondary_stories_img2"
+                alt="Homework and independent learning"
                 height={180}
                 width={180}
-                className="object-cover shrink-0lg:h-[100px] lg:w-[150px] rounded-md"
+                sizes="(max-width: 640px) 110px, 150px"
+                className="object-cover shrink-0 w-[110px] h-[90px] sm:w-[130px] sm:h-[100px] lg:w-[150px] lg:h-[100px] rounded-md"
               />
-              <div className="flex-1 flex-col gap-2">
-                <h1 className="flex-nav text-[14px] font-semibold">
+
+              <div className="min-w-0 flex-1 flex flex-col gap-2">
+                <h3 className="font-nav text-[13px] sm:text-[14px] font-semibold">
                   Homework help that builds independence
-                </h1>
+                </h3>
 
                 <p className="font-nav text-[11px]">28 Nov 2026 · 4 min read</p>
-                <button className="text-(--teal-dark) font-nav text-[11px] font-semibold uppercase  cursor-pointer hover:underline">
+
+                <button className="self-start text-(--teal-dark) font-nav text-[11px] uppercase font-semibold cursor-pointer hover:underline">
                   Read more →
                 </button>
               </div>
             </div>
-            <div className="flex flex-1 items-center gap-4   pb-6">
+
+            {/* Story 3 */}
+            <div className="flex items-center gap-3 sm:gap-4 pb-5 border-b border-(--cream-border-line)">
               <Image
                 src="/images/img9.png"
-                alt="secondary_stories_img2"
+                alt="Children learning through trying things independently"
                 height={180}
                 width={180}
-                className="object-cover shrink-0lg:h-[100px] lg:w-[150px] rounded-md"
+                sizes="(max-width: 640px) 110px, 150px"
+                className="object-cover shrink-0 w-[110px] h-[90px] sm:w-[130px] sm:h-[100px] lg:w-[150px] lg:h-[100px] rounded-md"
               />
-              <div className="flex-1 flex-col gap-2">
-                <h1 className="flex-nav text-[14px] font-semibold">
+
+              <div className="min-w-0 flex-1 flex flex-col gap-2">
+                <h3 className="font-nav text-[13px] sm:text-[14px] font-semibold">
                   Letting children try before we step in
-                </h1>
+                </h3>
 
                 <p className="font-nav text-[11px]">19 Nov 2026 · 3 min read</p>
-                <button className="text-(--teal-dark) font-nav text-[11px] font-semibold uppercase  cursor-pointer hover:underline">
+
+                <button className="self-start text-(--teal-dark) font-nav text-[11px] uppercase font-semibold cursor-pointer hover:underline">
                   Read more →
                 </button>
               </div>
             </div>
-            <div className="flex flex-1 items-center gap-4 ">
+
+            {/* Story 4 */}
+            <div className="flex items-center gap-3 sm:gap-4">
               <Image
                 src="/images/img8.png"
-                alt="secondary_stories_img3"
+                alt="Encouraging children through praise"
                 height={180}
                 width={180}
-                className="object-cover shrink-0 lg:h-[100px] lg:w-[150px] rounded-md"
+                sizes="(max-width: 640px) 110px, 150px"
+                className="object-cover shrink-0 w-[110px] h-[90px] sm:w-[130px] sm:h-[100px] lg:w-[150px] lg:h-[100px] rounded-md"
               />
-              <div className=" flex-1 flex-col gap-2">
-                <h1 className="flex-nav text-[14px] font-semibold">
+
+              <div className="min-w-0 flex-1 flex flex-col gap-2">
+                <h3 className="font-nav text-[13px] sm:text-[14px] font-semibold">
                   Praise that notices effort
-                </h1>
+                </h3>
 
                 <p className="font-nav text-[11px]">27 Nov 2026 · 7 min read</p>
-                <button className="text-(--teal-dark) font-nav text-[11px] font-semibold uppercase cursor-pointer  hover:underline">
+
+                <button className="self-start text-(--teal-dark) font-nav text-[11px] uppercase font-semibold cursor-pointer hover:underline">
                   Read more →
                 </button>
               </div>
@@ -365,6 +395,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+
       <Opportunities />
 
       {/* Parenting in Digital Age + Mental Health Section */}

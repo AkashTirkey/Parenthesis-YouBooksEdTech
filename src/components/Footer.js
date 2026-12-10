@@ -28,8 +28,11 @@ const Footer = () => {
         </ul>
       </div>
 
-      <div className="flex items-center">
+      <div className="flex items-center justify-between gap-4">
         <h1 className="text-base sm:text-xl font-logo">© 2026 Parenthesis</h1>
+        <button className="font-semibold text-xs sm:text-sm border px-3 sm:px-4 py-2 cursor-pointer rounded-md bg-white text-(--teal-dark) hover:bg-(--cream-line) transition-colors">
+          Unsubscribe
+        </button>
       </div>
     </footer>
   );
