@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import Logo from "./common/Logo";
+import Link from "next/link";
 
 const Navbar = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -41,13 +42,13 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link}
-                href="#"
-                className="shrink-0 font-nav text-sm text-(--charcoal) hover:text-(--teal-dark) hover:underline"
+                href="/"
+                className="shrink-0 font-nav text-sm text-(--charcoal) hover:text-(--teal-dark) hover:underline active:text-(--orange-dark)"
               >
                 {link}
-              </a>
+              </Link>
             ))}
           </div>
 
