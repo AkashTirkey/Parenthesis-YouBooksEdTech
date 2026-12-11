@@ -88,30 +88,23 @@ const Page = () => {
       <Navbar />
       <TrendingTop />
 
-      {/* Blog Details */}
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col lg:flex-row items-start gap-8 lg:gap-10">
-        {/* Main Blog Content */}
         <div className="w-full min-w-0 flex-1">
-          {/* Category */}
           <p className="uppercase text-xs sm:text-sm text-(--orange-dark) font-semibold tracking-widest mt-4">
             Parenting & Relationships
           </p>
 
-          {/* Blog Title */}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl leading-tight font-logo font-semibold mt-2">
             How to listen so your child keeps talking
           </h1>
 
-          {/* Description */}
           <p className="text-base sm:text-lg lg:text-xl my-4 max-w-3xl text-[#545D59] tracking-normal leading-relaxed font-logo">
             The way we respond to small stories can shape whether children bring
             us the big ones. A closer look at listening with patience and
             curiosity.
           </p>
 
-          {/* Author and Share */}
           <section className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 my-4 border-y-2 border-(--cream-border-line) py-4">
-            {/* Author */}
             <div className="flex items-center gap-3">
               <div className="h-[45px] w-[45px] shrink-0 rounded-full bg-(--teal-light) flex items-center justify-center font-nav text-(--teal) font-semibold">
                 AT
@@ -128,7 +121,6 @@ const Page = () => {
               </div>
             </div>
 
-            {/* Share */}
             <div className="flex flex-wrap items-center gap-2">
               <p className="uppercase font-nav text-[12px] text-(--grey)">
                 Share
@@ -148,7 +140,6 @@ const Page = () => {
             </div>
           </section>
 
-          {/* Featured Image */}
           <Image
             src="/images/img2.png"
             alt="Featured Image 1"
@@ -175,7 +166,6 @@ const Page = () => {
             before we explain, correct or solve.
           </p>
 
-          {/* Section 1 */}
           <h2 className="font-logo font-bold text-2xl sm:text-3xl my-4 tracking-normal">
             Start with attention, not answers
           </h2>
@@ -191,7 +181,6 @@ const Page = () => {
             the conversation open without steering it too quickly.
           </p>
 
-          {/* Section 2 */}
           <h2 className="font-logo font-bold text-2xl sm:text-3xl my-4 tracking-normal">
             Reflect what you hear
           </h2>
@@ -203,7 +192,6 @@ const Page = () => {
             correct you.
           </p>
 
-          {/* Second Image */}
           <Image
             src="/images/img3.png"
             alt="Walking side by side"
@@ -218,7 +206,6 @@ const Page = () => {
             face.
           </small>
 
-          {/* Section 3 */}
           <h2 className="font-logo font-bold text-2xl sm:text-3xl my-4 tracking-normal">
             Make space beyond the big talks
           </h2>
@@ -257,14 +244,12 @@ const Page = () => {
             situation.
           </p>
 
-          {/* Topics */}
           <div className="mt-6">
             <p className="text-xs sm:text-sm font-nav text-(--grey) leading-6">
               Topics: Communication · Emotions · Family relationships
             </p>
           </div>
 
-          {/* Bottom Share */}
           <section className="flex flex-wrap items-center gap-2 border-t border-(--cream-border-line) mt-5 pt-4">
             <p className="uppercase font-nav text-[12px] text-(--grey)">
               Share
