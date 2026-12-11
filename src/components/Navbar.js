@@ -113,13 +113,13 @@ const Navbar = () => {
             className="flex items-center gap-6 overflow-x-auto whitespace-nowrap scroll-smooth scrollbar-hide py-3 sm:px-8"
           >
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link}
-                href="#"
+                href="/"
                 className="shrink-0 font-nav text-xs sm:text-sm text-(--charcoal) hover:text-(--teal-dark) hover:underline cursor-pointer"
               >
                 {link}
-              </a>
+              </Link>
             ))}
           </div>
 

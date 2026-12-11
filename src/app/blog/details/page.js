@@ -1,13 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TrendingTop from "@/components/TrendingTop";
 import Image from "next/image";
 import Link from "next/link";
+import VideoPopup from "@/components/popups/VideoPopup";
 
 const Page = () => {
+  const [isAdOpen, setIsAdOpen] = useState(true);
   const trendingArticles = [
     {
       title: "Why a predictable bedtime matters",
@@ -87,6 +89,7 @@ const Page = () => {
     <div className="w-full overflow-x-hidden">
       <Navbar />
       <TrendingTop />
+      <VideoPopup />
 
       <section className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col lg:flex-row items-start gap-8 lg:gap-10">
         <div className="w-full min-w-0 flex-1">

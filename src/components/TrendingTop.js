@@ -9,13 +9,17 @@ const TrendingTop = () => {
           Trending
         </h2>
 
-        <li className="font-nav">Screen time</li>
-        <li className="font-nav">Exam Stress</li>
-        <li className="font-nav">Better Sleep</li>
-        <li className="font-nav">Picky Eating</li>
-        <li className="font-nav">Big Emotions</li>
-        <li className="font-nav">Talking to teens</li>
-        <li className="font-nav">Reading at Home</li>
+        <li className="font-nav text-[12.5px] lg:text-medium">Screen time</li>
+        <li className="font-nav text-[12.5px] lg:text-medium">Exam Stress</li>
+        <li className="font-nav text-[12.5px] lg:text-medium">Better Sleep</li>
+        <li className="font-nav text-[12.5px] lg:text-medium">Picky Eating</li>
+        <li className="font-nav text-[12.5px] lg:text-medium">Big Emotions</li>
+        <li className="font-nav text-[12.5px] lg:text-medium">
+          Talking to teens
+        </li>
+        <li className="font-nav text-[12.5px] lg:text-medium">
+          Reading at Home
+        </li>
       </div>
     </div>
   );

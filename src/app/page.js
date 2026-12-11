@@ -1082,7 +1082,7 @@ export default function Home() {
       {/* Email popUp */}
       {activePopup === "email" && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4">
-          <div className="  relative bg-(--b-cream) rounded-xl h-[500px] w-[400px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
+          <div className="  relative bg-(--b-cream) rounded-xl h-[350px] w-[250px] border border-(--b-cream) flex gap-4 flex-col px-4 py-6 items-center justify-center md:h-[300px] w-[300px] inset-0 z-99">
             <div className="w-full flex justify-end">
               <button
                 type="button"
